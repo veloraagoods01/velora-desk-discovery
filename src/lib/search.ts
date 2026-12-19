@@ -6,8 +6,8 @@ export type CatalogSearch = {
   sup?: string;
   sort?: string;
   view?: string;
+  /** Highest price per piece, in USD. */
   max?: number;
-  rating?: number;
   stock?: boolean;
   ship?: string;
   tier?: string;
@@ -26,8 +26,6 @@ export function parseCatalogSearch(raw: Record<string, unknown>): CatalogSearch 
   }
   const max = raw["max"];
   if (typeof max === "number" && Number.isFinite(max) && max > 0) out.max = max;
-  const rating = raw["rating"];
-  if (typeof rating === "number" && Number.isFinite(rating) && rating > 0) out.rating = rating;
   if (raw["stock"] === true) out.stock = true;
   return out;
 }

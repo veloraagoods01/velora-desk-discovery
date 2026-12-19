@@ -45,3 +45,9 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## Storefront architecture
+
+- Products, cart and checkout come from Shopify's Storefront API through `src/lib/shopify.ts`; never hard-code products or build checkout URLs by hand. Why: the store is the single source of truth for what is sold and charged.
+- Catalog filters, sort and view live in the home route's URL search (`src/lib/search.ts`), not component state. Why: filtered views stay shareable and survive reloads.
+- Pricing rules (currency display, quantity tiers) live in `src/lib/pricing.ts` with tests in `src/test/`. Why: one place decides every displayed price.
