@@ -10,6 +10,8 @@
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
+/* Desktop pointers only: hover motion stays off touch screens. */
+@custom-variant fine (@media (hover: hover) and (pointer: fine));
 
 /*
  * Design system definition.
@@ -75,6 +77,12 @@
   --color-signal: var(--signal);
   --color-signal-foreground: var(--signal-foreground);
   --color-star: var(--star);
+  --color-frost: var(--frost);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: linear(
+    0, 0.006, 0.025 2.8%, 0.101 6.1%, 0.539 18.9%, 0.721 25.3%, 0.849 31.5%, 0.937 38.1%,
+    0.968 41.8%, 0.991 45.7%, 1.006 50.1%, 1.015 55%, 1.017 63.9%, 1.001
+  );
   --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Sora", "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, monospace;
@@ -107,6 +115,9 @@
   --signal: oklch(0.89 0.19 128);
   --signal-foreground: oklch(0.141 0.005 285.823);
   --star: oklch(0.83 0.16 84);
+  /* Frosted hover hairline: rgba(255,255,255,0.16) */
+  --frost: oklch(1 0 0 / 0.16);
+  --sheen: oklch(1 0 0 / 0.13);
   --chart-1: oklch(0.89 0.19 128);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
@@ -137,7 +148,35 @@
   text-transform: uppercase;
 }
 
+/* Soft light that follows the cursor across a product photo. */
+@utility card-sheen {
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 30%),
+    var(--sheen),
+    transparent 60%
+  );
+}
+
+/* "View" pill that trails the cursor; --mx/--my are set on the photo frame. */
+@utility view-pill {
+  translate: calc(var(--mx, 0px) + 14px) calc(var(--my, 0px) + 14px);
+  transition-property: translate, opacity, scale;
+  transition-duration: 450ms, 300ms, 450ms;
+  transition-timing-function: var(--ease-expo);
+}
+
 @layer base {
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
   * {
     border-color: var(--color-border);
   }

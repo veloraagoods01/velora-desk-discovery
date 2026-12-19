@@ -94,7 +94,7 @@ function Index() {
       <ReelsBanner />
 
       <Dialog open={viewed !== undefined} onOpenChange={(open) => !open && setQuickView(null)}>
-        <DialogContent className="max-h-[92vh] max-w-4xl overflow-y-auto bg-card p-5 sm:p-7">
+        <DialogContent className="max-h-[92vh] max-w-4xl overflow-y-auto bg-card p-5 data-[state=closed]:ease-expo data-[state=open]:duration-500 data-[state=open]:ease-spring sm:p-7">
           <DialogTitle className="sr-only">Quick view</DialogTitle>
           <DialogDescription className="sr-only">Product details and options</DialogDescription>
           {viewed && <ProductDetail key={viewed.id} product={viewed} heading="h2" />}

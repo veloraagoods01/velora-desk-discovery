@@ -38,7 +38,7 @@ export function CartDrawer() {
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
-      <SheetContent className="flex h-full w-full flex-col gap-0 bg-card p-0 sm:max-w-md">
+      <SheetContent className="flex h-full w-full flex-col gap-0 bg-card p-0 after:absolute after:inset-y-0 after:left-full after:w-6 after:bg-card data-[state=closed]:ease-expo data-[state=open]:duration-600 data-[state=open]:ease-spring sm:max-w-md">
         <SheetHeader className="border-b border-border px-5 py-4 text-left">
           <SheetTitle className="font-display">Your order</SheetTitle>
           <SheetDescription>

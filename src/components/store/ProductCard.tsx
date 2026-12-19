@@ -9,6 +9,7 @@ import type { Product } from "@/lib/shopify";
 import { cn } from "@/lib/utils";
 import { useUiStore } from "@/stores/uiStore";
 
+import { CardMedia } from "./CardMedia";
 import { defaultVariant, useAddToCart } from "./useAddToCart";
 
 type Props = {
@@ -53,23 +54,11 @@ export function ProductCard({ product, view, tier, compared, onToggleCompare, on
   return (
     <article
       className={cn(
-        "flex overflow-hidden rounded-lg border border-border bg-card transition-colors hover:border-ring",
+        "group/card flex overflow-hidden rounded-lg border border-border bg-card transition-colors duration-500 ease-expo hover:border-frost focus-within:border-frost",
         list ? "flex-row" : "flex-col",
       )}
     >
-      <div className={cn("relative shrink-0 bg-background", list ? "w-28 sm:w-44" : "aspect-square")}>
-        <Link to="/product/$handle" params={{ handle: product.handle }} className="block size-full">
-          {image && (
-            <img
-              src={image.url}
-              alt={image.alt}
-              loading="lazy"
-              width={600}
-              height={600}
-              className="size-full object-cover"
-            />
-          )}
-        </Link>
+      <CardMedia product={product} image={image} list={list}>
         <div className="pointer-events-none absolute left-2 top-2 flex flex-col items-start gap-1">
           {badges(product).map((badge) => (
             <span
@@ -86,7 +75,7 @@ export function ProductCard({ product, view, tier, compared, onToggleCompare, on
           ))}
         </div>
         {product.images.length > 1 && (
-          <div className="absolute inset-x-0 bottom-1 flex justify-center">
+          <div className="peer/dots absolute inset-x-0 bottom-1 flex justify-center">
             {product.images.map((img, i) => (
               <button
                 key={img.url}
@@ -106,7 +95,7 @@ export function ProductCard({ product, view, tier, compared, onToggleCompare, on
             ))}
           </div>
         )}
-      </div>
+      </CardMedia>
 
       <div className={cn("flex min-w-0 flex-1 gap-3 p-3", list ? "flex-col sm:flex-row" : "flex-col")}>
         <div className="flex min-w-0 flex-1 flex-col gap-1.5">

@@ -62,6 +62,8 @@ export type Product = {
   tags: string[];
   available: boolean;
   images: { url: string; alt: string }[];
+  /** Short clip from the product's Shopify media, when the store has one. */
+  video?: { url: string };
   options: { name: string; values: string[] }[];
   variants: ProductVariant[];
   /** List price of the default variant, in the store currency (UZS). */
@@ -83,6 +85,15 @@ const productSchema = z.object({
   availableForSale: z.boolean(),
   images: z.object({
     edges: z.array(z.object({ node: z.object({ url: z.string(), altText: z.string().nullable() }) })),
+  }),
+  media: z.object({
+    edges: z.array(
+      z.object({
+        node: z.object({
+          sources: z.array(z.object({ url: z.string(), mimeType: z.string() })).optional(),
+        }),
+      }),
+    ),
   }),
   options: z.array(z.object({ name: z.string(), values: z.array(z.string()) })),
   variants: z.object({
@@ -112,6 +123,7 @@ const PRODUCTS_QUERY = `
         node {
           id handle title description descriptionHtml vendor productType tags availableForSale
           images(first: 6) { edges { node { url altText } } }
+          media(first: 6) { edges { node { ... on Video { sources { url mimeType } } } } }
           options { name values }
           variants(first: 30) {
             edges {
@@ -139,6 +151,9 @@ function toProduct(node: z.infer<typeof productSchema>): Product {
     options: v.selectedOptions,
   }));
   const first = variants[0];
+  const clip = node.media.edges
+    .flatMap(({ node: m }) => m.sources ?? [])
+    .find((source) => source.mimeType === "video/mp4");
   return {
     id: node.id,
     handle: node.handle,
@@ -153,6 +168,7 @@ function toProduct(node: z.infer<typeof productSchema>): Product {
       url: img.url,
       alt: img.altText ?? node.title,
     })),
+    ...(clip ? { video: { url: clip.url } } : {}),
     // "Title" is Shopify's placeholder option for products without choices.
     options: node.options.filter((o) => o.name !== "Title"),
     variants,
