@@ -5,3 +5,6 @@
 - [ ] Bulk tier prices at checkout (waiting on: owner decision — currently confirmed by DM, cart charges list price)
 - [ ] Claim the Shopify store to keep it (waiting on: owner)
 - [ ] Promo code VELORA10 did not show as applied in the cart during testing (testing stopped at the owner's request; needs a look)
+- [ ] Product helper: answers from the catalog (AI Gateway), several saved chats per signed-in shopper, each chat on its own page
+- [ ] Product helper: unanswered questions saved for the owner and emailed to the project owner
+- [ ] Shopper sign-in (needed for saved chats)

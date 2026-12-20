@@ -11,7 +11,9 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SuppliersRouteImport } from './routes/suppliers'
+import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as ProductHandleRouteImport } from './routes/product.$handle'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -23,40 +25,65 @@ const SuppliersRoute = SuppliersRouteImport.update({
   path: '/suppliers',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiChatRoute = ApiChatRouteImport.update({
+  id: '/api/chat',
+  path: '/api/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductHandleRoute = ProductHandleRouteImport.update({
   id: '/product/$handle',
   path: '/product/$handle',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/suppliers': typeof SuppliersRoute
+  '/api/chat': typeof ApiChatRoute
   '/product/$handle': typeof ProductHandleRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/suppliers': typeof SuppliersRoute
+  '/api/chat': typeof ApiChatRoute
   '/product/$handle': typeof ProductHandleRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/suppliers': typeof SuppliersRoute
+  '/api/chat': typeof ApiChatRoute
   '/product/$handle': typeof ProductHandleRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/suppliers' | '/product/$handle'
+  fullPaths:
+    '/' | '/suppliers' | '/api/chat' | '/product/$handle' | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/suppliers' | '/product/$handle'
-  id: '__root__' | '/' | '/suppliers' | '/product/$handle'
+  to: '/' | '/suppliers' | '/api/chat' | '/product/$handle' | '/api/auth/$'
+  id:
+    | '__root__'
+    | '/'
+    | '/suppliers'
+    | '/api/chat'
+    | '/product/$handle'
+    | '/api/auth/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SuppliersRoute: typeof SuppliersRoute
+  ApiChatRoute: typeof ApiChatRoute
   ProductHandleRoute: typeof ProductHandleRoute
+  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -75,11 +102,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SuppliersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/chat': {
+      id: '/api/chat'
+      path: '/api/chat'
+      fullPath: '/api/chat'
+      preLoaderRoute: typeof ApiChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/product/$handle': {
       id: '/product/$handle'
       path: '/product/$handle'
       fullPath: '/product/$handle'
       preLoaderRoute: typeof ProductHandleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -88,7 +129,9 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SuppliersRoute: SuppliersRoute,
+  ApiChatRoute: ApiChatRoute,
   ProductHandleRoute: ProductHandleRoute,
+  ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
