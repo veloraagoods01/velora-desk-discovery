@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import {
   Cable,
   Fan,
+  Gamepad2,
   Headphones,
   Keyboard,
   LayoutGrid,
@@ -21,6 +22,7 @@ import type { Product } from "@/lib/shopify";
 import { cn } from "@/lib/utils";
 
 const ICONS: Record<string, LucideIcon> = {
+  "Gaming Gear": Gamepad2,
   Hubs: Usb,
   Cooling: Fan,
   Keyboards: Keyboard,

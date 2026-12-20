@@ -3,6 +3,7 @@ import type { CatalogSearch } from "./search";
 import type { Product } from "./shopify";
 
 export const CATEGORIES = [
+  "Gaming Gear",
   "Hubs",
   "Cooling",
   "Keyboards",
